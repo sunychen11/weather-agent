@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import os
 
 import requests
 
@@ -7,7 +8,19 @@ LATITUDE = 37.7361
 LONGITUDE = -119.5625
 STATE_FILE = Path("agent_state.json")
 
+def send_discord(message):
+    url = os.environ.get("DISCORD_WEBHOOK_URL")
 
+    if not url:
+        print("No webhook set. Would have sent:", message)
+        return
+
+    result = requests.post(
+        url,
+        json={"content": message},
+        timeout=30,
+    )
+    print("Discord status:", result.status_code)
 def load_state():
     try:
         with STATE_FILE.open("r", encoding="utf-8") as file:
