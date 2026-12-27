@@ -111,9 +111,6 @@ def main():
         print("Duplicate reading skipped:", reading["time"])
         return
 
-    # Temporary pipe test (remove after confirming Discord + Actions work)
-    send_discord(f"Test: agent ran, temperature {reading['temp_c']} °C")
-
     evaluate_alerts(history, reading)
     history.append(reading)
 
